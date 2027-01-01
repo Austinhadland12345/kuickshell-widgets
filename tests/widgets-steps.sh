@@ -3,7 +3,7 @@
 SCREEN="$(ev 'Quickshell.screens[0].name')"
 cli() { "$repo/bin/kuickshell-widgets" --home "$SB/home" --source "$repo" "$@" 2>/dev/null; }
 frame() { ev "const f=DesktopWidgetsService.testStage.frames.find(f=>f.widgetId==='$1'); [f.x, f.y+(DesktopWidgetsService.testStage.screen.height-DesktopWidgetsService.testStage.height), f.width, f.height].map(Math.round).join(' ')"; }
-show_only() { ev 'StateService.set("desktopWidgets.screens", {["'"$SCREEN"'"]: Object.fromEntries("'"$1"'".split(",").map(i => [i, {}]))}); "ok"' >/dev/null; sleep 1.5; }
+show_only() { ev 'const m = {}; "'"$1"'".split(",").forEach(i => m[i] = {}); StateService.set("desktopWidgets.screens", {["'"$SCREEN"'"]: m}); "ok"' >/dev/null; sleep 1.5; }
 clear_of_each_other='const b=DesktopWidgetsService.testStage.frames; b.every((p,i)=>p.placed&&p.loaded&&p.x>=0&&p.y>=0&&p.x+p.width<=DesktopWidgetsService.testStage.width&&p.y+p.height<=DesktopWidgetsService.testStage.height&&b.every((q,j)=>i===j||p.x>=q.x+q.width||q.x>=p.x+p.width||p.y>=q.y+q.height||q.y>=p.y+p.height))'
 
 ev 'StateService.set("general.language", "en"); "ok"' >/dev/null

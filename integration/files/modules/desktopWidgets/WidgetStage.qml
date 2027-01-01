@@ -96,47 +96,51 @@ PanelWindow {
         };
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: Config.scrimColor
-        opacity: root.editing ? 0.45 : 0
-        visible: opacity > 0
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Config.animDuration
-            }
-        }
-    }
-
     Item {
-        id: stage
         anchors.fill: parent
-        focus: root.editing
-        Keys.onEscapePressed: DesktopWidgetsService.stopEditing()
 
-        Repeater {
-            id: repeater
-            model: ScriptModel {
-                values: root.ids
-            }
-
-            WidgetFrame {
-                required property string modelData
-                widgetId: modelData
-                stage: root
+        Rectangle {
+            anchors.fill: parent
+            color: Config.scrimColor
+            opacity: root.editing ? 0.45 : 0
+            visible: opacity > 0
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: Config.animDuration
+                }
             }
         }
-    }
 
-    Loader {
-        active: root.editing
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.margin
-        z: 3
-        sourceComponent: EditBar {
-            screenName: root.screenName
-            maxWidth: root.width - root.margin * 2
+        Item {
+            id: stage
+            anchors.fill: parent
+            focus: root.editing
+            Keys.onEscapePressed: DesktopWidgetsService.stopEditing()
+
+            Repeater {
+                id: repeater
+                model: ScriptModel {
+                    values: root.ids
+                }
+
+                WidgetFrame {
+                    required property string modelData
+                    widgetId: modelData
+                    stage: root
+                }
+            }
+        }
+
+        Loader {
+            active: root.editing
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: root.margin
+            z: 3
+            sourceComponent: EditBar {
+                screenName: root.screenName
+                maxWidth: root.width - root.margin * 2
+            }
         }
     }
 }

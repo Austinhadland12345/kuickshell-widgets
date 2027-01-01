@@ -22,12 +22,15 @@ nested_env() { env -i PATH=/usr/bin HOME="$SB/home" XDG_RUNTIME_DIR="$SB/run" WA
 # stage draws itself to a file instead (no wallpaper behind it)
 shot() {
     rm -f "$OUT/$1.png"
-    ev "DesktopWidgetsService.testStage.contentItem.grabToImage(r => r.saveToFile('$OUT/$1.png')); 'ok'" >/dev/null
+    ev "DesktopWidgetsService.testStage.frames[0].parent.parent.grabToImage(r => r.saveToFile('$OUT/$1.png')); 'ok'" >/dev/null
     for _ in {1..30}; do [[ -s "$OUT/$1.png" ]] && return 0; sleep 0.1; done
     echo "no shot: $1" >&2
 }
 pointer() { nested_env python3 -I "$repo/tests/input.py" "$@"; }
 
+# The sandbox has no Bluetooth service to answer
+ALLOWED="$OUT/allowed.txt"
+{ cat "$DOTS/tests/qml/allowed.txt"; echo 'DBusObjectManagerInterface for "org.bluez"'; } >"$ALLOWED"
 build_sandbox
 "$repo/bin/kuickshell-widgets" --home "$SB/home" --source "$repo" install ${WIDGETS:---all} || exit 1
 cp "$HOME"/.local/themes/*.json "$SB/home/.local/themes/" 2>/dev/null

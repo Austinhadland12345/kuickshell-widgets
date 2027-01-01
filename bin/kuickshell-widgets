@@ -155,7 +155,7 @@ class Store:
                         found[folder.name] = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
                     except (OSError, ValueError):
                         say(f"{folder.name}: its manifest is damaged; install it again")
-        return found
+        return dict(sorted(found.items(), key=lambda item: item[1].get("order", 999)))
 
     def save_record(self, origin=None):
         """`origin`: the ref and commit the files came from; None keeps it."""

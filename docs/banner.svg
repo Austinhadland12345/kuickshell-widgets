@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-label="Kuickshell widgets">
+<rect x="1" y="1" width="998" height="298" rx="14" fill="#1d1523" stroke="#c18adb" stroke-width="2"/>
+<path d="M2 42V15A13 13 0 0 1 15 2H985A13 13 0 0 1 998 15V42Z" fill="#2a1f33"/>
+<circle cx="26" cy="22" r="6" fill="#f7768e"/><circle cx="46" cy="22" r="6" fill="#e0af68"/><circle cx="66" cy="22" r="6" fill="#9ece6a"/>
+<text x="500" y="27" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#8d7a9b">kitty</text>
+<text x="32" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#e6d9ee"><tspan fill="#c18adb">~ $</tspan> kuickshell-widgets install --all</text>
+<path d="M203 132h22v44h-22zM247 132h22v44h-22zM291 132h22v44h-22zM335 132h22v44h-22zM379 132h22v44h-22zM401 132h22v22h-22zM423 154h22v22h-22zM467 132h22v44h-22zM489 132h22v22h-22zM511 132h22v22h-22zM555 132h22v44h-22zM577 132h22v22h-22zM599 132h22v22h-22zM643 132h22v22h-22zM665 132h22v44h-22zM687 132h22v22h-22zM731 132h22v44h-22zM753 132h22v22h-22zM775 132h22v22h-22zM203 176h22v44h-22zM225 198h22v22h-22zM247 176h22v44h-22zM269 198h22v22h-22zM291 176h22v44h-22zM335 176h22v44h-22zM379 176h22v44h-22zM401 198h22v22h-22zM423 176h22v22h-22zM467 176h22v44h-22zM489 198h22v22h-22zM511 176h22v44h-22zM555 176h22v44h-22zM577 176h22v44h-22zM599 198h22v22h-22zM665 176h22v44h-22zM731 198h22v22h-22zM753 198h22v22h-22zM775 176h22v44h-22z" fill="#c18adb" shape-rendering="crispEdges"/>
+<text x="32" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#c18adb">~ $</text>
+<rect x="74" y="252" width="11" height="21" fill="#e6d9ee"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.2s" repeatCount="indefinite"/></rect>
+</svg>
