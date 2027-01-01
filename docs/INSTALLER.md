@@ -65,7 +65,7 @@ Options may come before or after the command:
 | `--home DIR` | The user's home as seen inside the target, such as `/home/sam`. Default `$HOME` |
 | `--source DIR` | Use this local copy of the repository. No network is used |
 | `--repo URL` | Repository to fetch. Default `https://github.com/Austinhadland12345/kuickshell-widgets` |
-| `--ref REF` | Tag, branch or full commit to fetch. Default: the newest on `main` |
+| `--ref REF` | Tag, branch or full commit to fetch. Default: the newest release, a tag such as `v1.2.3`. Branches are never followed unless named |
 
 Typical calls from a live ISO:
 
@@ -79,6 +79,8 @@ kuickshell-widgets --root /mnt --home /home/sam --ref v1.0.0 install --default
 
 Behaviour that can be relied on:
 
+- **What was installed is recorded.** `installed.json` has an `origin` with the
+  repository, the ref and the exact commit.
 - **Nothing changes unless every id is valid.** An unknown id fails before writing.
 - **`install` adds.** It replaces the named widgets with the fetched version and
   leaves other installed widgets alone. `install --none` installs no widgets, but
@@ -98,7 +100,7 @@ Exit codes:
 |---|---|
 | 0 | Done |
 | 2 | Wrong usage, or an unknown or invalid id |
-| 3 | The repository could not be fetched |
+| 3 | The repository could not be fetched, or has no release yet |
 | 4 | The fetched or local copy is not a valid widget repository |
 | 5 | Files could not be written, or the home folder is missing |
 | 6 | Another run is in progress |

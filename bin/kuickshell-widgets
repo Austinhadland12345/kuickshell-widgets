@@ -20,6 +20,7 @@ from pathlib import Path
 
 REPO = "https://github.com/Austinhadland12345/kuickshell-widgets"
 ID = re.compile(r"[a-z][a-z0-9-]*\Z")
+RELEASE = re.compile(r"refs/tags/(v(\d+)\.(\d+)\.(\d+))\Z")
 USAGE, FETCH, INVALID, WRITE, BUSY = 2, 3, 4, 5, 6
 
 
@@ -156,9 +157,15 @@ class Store:
                         say(f"{folder.name}: its manifest is damaged; install it again")
         return found
 
-    def save_record(self):
+    def save_record(self, origin=None):
+        """`origin`: the ref and commit the files came from; None keeps it."""
+        if origin is None:
+            try:
+                origin = json.loads(self.record.read_text(encoding="utf-8")).get("origin", {})
+            except (OSError, ValueError):
+                origin = {}
         # The stamp tells a running host that files behind the same name changed
-        data = {"interface": 1, "stamp": time.time_ns() // 1000, "widgets": self.installed()}
+        data = {"interface": 1, "stamp": time.time_ns() // 1000, "origin": origin, "widgets": self.installed()}
         self.write(self.record, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
     def put(self, folder):
@@ -192,25 +199,40 @@ class Store:
             self.own(link)
 
 
-def fetch(repo, ref, folder):
-    if repo.startswith("-") or ref.startswith("-"):
-        raise Failure(USAGE, "--repo and --ref cannot start with a dash")
+def git(*arguments):
     environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
-    for command in (
-        ["git", "init", "-q", folder],
-        ["git", "-C", folder, "fetch", "-q", "--depth", "1", "--", repo, ref],
-        ["git", "-C", folder, "checkout", "-q", "--detach", "FETCH_HEAD"],
-    ):
-        try:
-            done = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=180)
-        except FileNotFoundError as error:
-            raise Failure(FETCH, "git is not installed") from error
-        except subprocess.TimeoutExpired as error:
-            raise Failure(FETCH, "fetching the repository took too long") from error
-        if done.returncode:
-            reason = (done.stderr.strip().splitlines() or ["git failed"])[-1]
-            raise Failure(FETCH, f"cannot fetch {repo} at {ref}: {reason}")
-    return Path(folder)
+    try:
+        done = subprocess.run(["git", *arguments], env=environment, capture_output=True, text=True, timeout=180)
+    except FileNotFoundError as error:
+        raise Failure(FETCH, "git is not installed") from error
+    except subprocess.TimeoutExpired as error:
+        raise Failure(FETCH, "the repository took too long to answer") from error
+    if done.returncode:
+        raise Failure(FETCH, "cannot fetch the widgets: " + (done.stderr.strip().splitlines() or ["git failed"])[-1])
+    return done.stdout.strip()
+
+
+def newest_release(repo):
+    """Only tagged releases by default: what is on a branch may be unfinished."""
+    found = [RELEASE.search(line) for line in git("ls-remote", "--tags", "--", repo).splitlines()]
+    releases = [(tuple(map(int, m.groups()[1:])), m[1]) for m in found if m]
+    if not releases:
+        raise Failure(FETCH, f"{repo} has no release yet; name a version with --ref")
+    return max(releases)[1]
+
+
+def fetch(repo, ref, folder):
+    if repo.startswith("-") or (ref or "").startswith("-"):
+        raise Failure(USAGE, "--repo and --ref cannot start with a dash")
+    if ref is None:
+        name = newest_release(repo)
+        ref = f"refs/tags/{name}"
+    else:
+        name = ref
+    git("init", "-q", folder)
+    git("-C", folder, "fetch", "-q", "--depth", "1", "--", repo, ref)
+    git("-C", folder, "checkout", "-q", "--detach", "FETCH_HEAD")
+    return Path(folder), {"repo": repo, "ref": name, "commit": git("-C", folder, "rev-parse", "HEAD")}
 
 
 def chosen(options, known, what):
@@ -235,12 +257,19 @@ def run(options, temporary):
 
     def source():
         if options.source:
-            return Path(options.source).resolve()
+            folder = Path(options.source).resolve()
+            commit = ""
+            if (folder / ".git").exists():
+                try:
+                    commit = git("-c", f"safe.directory={folder}", "-C", str(folder), "rev-parse", "HEAD")
+                except Failure:
+                    pass
+            return folder, {"repo": "", "ref": "local copy", "commit": commit}
         return fetch(options.repo, options.ref, temporary)
 
     if options.action == "list":
         if options.source or not store.index.is_file():
-            _, known = read_index(source())
+            _, known = read_index(source()[0])
         else:
             known = {w["id"]: w for w in read_json(store.index).get("widgets", [])}
         have = store.installed()
@@ -263,7 +292,7 @@ def run(options, temporary):
         say(f"removed {len(names)}")
         return
 
-    copy = source()
+    copy, origin = source()
     data, known = read_index(copy)
     if options.action == "update":
         store.open()
@@ -280,7 +309,7 @@ def run(options, temporary):
         store.put(folder)
     store.write(store.index, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     store.keep_command(copy)
-    store.save_record()
+    store.save_record(origin)
     say(f"{'updated' if options.action == 'update' else 'installed'} {len(names)}")
 
 
@@ -290,7 +319,7 @@ def parse(arguments):
     shared.add_argument("--home", metavar="DIR", help="the home folder inside it (default $HOME)")
     shared.add_argument("--source", metavar="DIR", help="use this copy of the repository, no network")
     shared.add_argument("--repo", metavar="URL", help="repository to fetch")
-    shared.add_argument("--ref", metavar="REF", help="tag, branch or commit to fetch")
+    shared.add_argument("--ref", metavar="REF", help="tag, branch or commit to fetch (default: the newest release)")
     parser = argparse.ArgumentParser(prog="kuickshell-widgets", description="Kuickshell desktop widgets", parents=[shared])
     actions = parser.add_subparsers(dest="action", required=True)
     listing = actions.add_parser("list", parents=[shared], help="show the widgets")
@@ -306,7 +335,7 @@ def parse(arguments):
             group.add_argument("--none", action="store_true")
     actions.add_parser("update", parents=[shared], help="update the installed widgets")
     options = parser.parse_args(arguments)
-    for key, value in {"root": "/", "home": os.environ.get("HOME", ""), "source": None, "repo": REPO, "ref": "main"}.items():
+    for key, value in {"root": "/", "home": os.environ.get("HOME", ""), "source": None, "repo": REPO, "ref": None}.items():
         if not hasattr(options, key):
             setattr(options, key, value)
     return options
