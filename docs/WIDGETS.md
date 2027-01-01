@@ -59,3 +59,12 @@ DOTS=/path/to/a/copy/of/lyne-dots python3 tests/command.test.py Integration
 # The real shell in a hidden nested session, from a running Hyprland
 DOTS=/path/to/a/patched/copy OUT=/tmp/shots tests/session.sh tests/widgets-steps.sh
 ```
+
+## The README's pictures
+
+Taken in the hidden test session, with made-up content:
+
+```bash
+THEMES="ember ocean forest paper" DOTS=copy OUT=dir tests/session.sh tests/readme-steps.sh
+tests/readme-crop.sh dir
+```
