@@ -29,7 +29,7 @@ DesktopWidget {
             visible: !root.now
             width: parent.width
             wrapMode: Text.WordWrap
-            text: WeatherService.loading ? root.tr("Looking outside…") : root.tr("No weather yet. Set your city in Settings, Dashboard")
+            text: WeatherService.loading ? root.tr("Looking outside…") : root.tr("No weather yet. Set your city in Settings, Profile")
             color: root.inkMuted
         }
 

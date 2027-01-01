@@ -197,6 +197,10 @@ class Integration(Base):
         self.assertEqual(done.returncode, 0, done.stderr)
         installed = self.files()
         self.assertNotEqual(installed, before)
+        if shutil.which("node"):
+            for action in ("check", "lint"):
+                done = subprocess.run(["node", self.dots / "tools/i18n.js", action], capture_output=True, text=True)
+                self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn("already", self.script("install").stdout)
         self.assertEqual(self.files(), installed)
         self.assertEqual(self.script("uninstall").returncode, 0)

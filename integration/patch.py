@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -153,6 +154,16 @@ def unplan(dots):
     return changes, gone
 
 
+def strings_tool(dots, action):
+    """lyne-dots' own tool keeps the language files in the code's order, and
+    its tests want that. It is for developers: without node, ours still work."""
+    tool = dots / "tools/i18n.js"
+    if not tool.is_file() or not shutil.which("node"):
+        return False
+    environment = {**os.environ, "LYNE_I18N_SHELL": str(dots / SHELL)}
+    return subprocess.run(["node", str(tool), action], env=environment, capture_output=True).returncode == 0
+
+
 def back_up(dots, paths):
     folder = dots / RECORD.parent / "backups" / time.strftime("%Y%m%d-%H%M%S")
     while folder.exists():
@@ -182,12 +193,16 @@ def main():
                 return 0
         # The copies stay out of git's sight
         write(dots / RECORD.parent / ".gitignore", b"/backups/\n")
-        folder = back_up(dots, [*changes, *gone])
+        languages = [p.relative_to(dots) for p in (dots / SHELL / "i18n").glob("*.json")]
+        folder = back_up(dots, [*changes, *gone, *languages])
+        in_order = strings_tool(dots, "check")
         # New files first: what names them is only written once they exist
         for path in sorted(changes, key=lambda p: (dots / p).exists()):
             write(dots / path, changes[path])
         for path in gone:
             (dots / path).unlink()
+        if in_order:
+            strings_tool(dots, "extract")
         if action == "remove":
             (dots / RECORD).unlink()
             (dots / RECORD.parent / ".gitignore").unlink(missing_ok=True)
