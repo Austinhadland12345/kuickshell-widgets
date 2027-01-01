@@ -24,5 +24,15 @@
       "label": "Phrase",
       "default": "Small steps still get you there."
     }
-  ]
+  ],
+  "i18n": {
+    "pt_BR": {
+      "Quote": "Frase",
+      "A phrase set like a magazine headline": "Uma frase como título de revista",
+      "Small line above": "Linha pequena acima",
+      "Phrase": "Frase",
+      "Today": "Hoje",
+      "Small steps still get you there.": "Passos pequenos também chegam lá."
+    }
+  }
 }

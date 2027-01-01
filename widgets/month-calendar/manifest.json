@@ -10,5 +10,11 @@
   "privacy": "",
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-  "side": "left"
+  "side": "left",
+  "i18n": {
+    "pt_BR": {
+      "Month calendar": "Calendário do mês",
+      "The month with today and the holidays marked": "O mês com hoje e os feriados marcados"
+    }
+  }
 }

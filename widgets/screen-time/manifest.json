@@ -11,5 +11,20 @@
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
   "side": "right",
-  "service": true
+  "service": true,
+  "i18n": {
+    "pt_BR": {
+      "Screen time": "Tempo de tela",
+      "How long each app was in use today": "Quanto cada app foi usado hoje",
+      "Off until you turn it on. Counts app names only, never window titles, and keeps two days on this computer": "Desligado até você ligar. Conta só os nomes dos apps, nunca os títulos das janelas, e guarda dois dias neste computador",
+      "Screen time today": "Tempo de tela hoje",
+      "%1 h %2 min": "%1 h %2 min",
+      "%1 min": "%1 min",
+      "Counts how long each app is in front. It stays on this computer, keeps two days, and never looks at window titles.": "Conta quanto tempo cada app fica na frente. Fica neste computador, guarda dois dias e nunca olha os títulos das janelas.",
+      "Turn on": "Ligar",
+      "Turn off": "Desligar",
+      "Erase": "Apagar",
+      "Erase it all?": "Apagar tudo?"
+    }
+  }
 }

@@ -12,5 +12,11 @@
     "cava"
   ],
   "source": "Caelestia by soramane (https://github.com/caelestia-dots/shell)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Audio visualiser": "Visualizador de áudio",
+      "Bars that move with the sound": "Barras que se movem com o som"
+    }
+  }
 }

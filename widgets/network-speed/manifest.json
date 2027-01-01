@@ -10,5 +10,13 @@
   "privacy": "",
   "needs": [],
   "source": "original",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Network speed": "Velocidade da rede",
+      "Download and upload as a small graph": "Download e upload em um pequeno gráfico",
+      "Download": "Download",
+      "Upload": "Upload"
+    }
+  }
 }

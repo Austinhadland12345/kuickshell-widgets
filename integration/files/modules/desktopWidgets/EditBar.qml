@@ -74,7 +74,7 @@ Rectangle {
                     // md-plus
                     icon: "\u{f0415}"
                     iconSize: Config.fontSizeSmall
-                    text: I18n.translate(manifest?.name ?? modelData)
+                    text: DesktopWidgetsService.tr(modelData, manifest?.name ?? modelData)
                     size: Config.fontSizeNormal * 2
                     onClicked: DesktopWidgetsService.show(root.screenName, modelData)
                 }

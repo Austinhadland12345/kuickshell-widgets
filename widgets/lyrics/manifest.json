@@ -10,5 +10,17 @@
   "privacy": "Sends the artist and title to the lyrics sites the shell already uses",
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Lyrics": "Letra",
+      "The lyrics of the song, line by line": "A letra da música, linha por linha",
+      "Sends the artist and title to the lyrics sites the shell already uses": "Envia o artista e o título aos sites de letras que o shell já usa",
+      "Looking for the lyrics…": "Procurando a letra…",
+      "Instrumental": "Instrumental",
+      "No lyrics for this song": "Sem letra para esta música",
+      "The lyrics couldn't be reached": "Não foi possível buscar a letra",
+      "Play a song to see its lyrics": "Toque uma música para ver a letra"
+    }
+  }
 }

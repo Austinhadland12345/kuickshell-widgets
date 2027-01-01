@@ -10,5 +10,16 @@
   "privacy": "",
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Uptime": "Tempo ligado",
+      "How long the computer has been on": "Há quanto tempo o computador está ligado",
+      "On for": "Ligado há",
+      "%1 d %2 h": "%1 d %2 h",
+      "%1 h %2 min": "%1 h %2 min",
+      "%1 min": "%1 min",
+      "Since %1": "Desde %1"
+    }
+  }
 }

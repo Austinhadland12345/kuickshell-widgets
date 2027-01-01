@@ -10,5 +10,13 @@
   "privacy": "",
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Now playing": "Tocando agora",
+      "Cover, song, progress and play buttons": "Capa, música, progresso e botões",
+      "Nothing playing": "Nada tocando",
+      "Start some music and it shows here": "Coloque uma música e ela aparece aqui"
+    }
+  }
 }

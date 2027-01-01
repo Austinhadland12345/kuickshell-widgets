@@ -10,5 +10,15 @@
   "privacy": "",
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Batteries": "Baterias",
+      "The charge of the laptop and its devices": "A carga do notebook e dos dispositivos",
+      "Plugged in, no battery": "Na tomada, sem bateria",
+      "Device": "Dispositivo",
+      "Battery": "Bateria",
+      "Battery %1": "Bateria %1"
+    }
+  }
 }

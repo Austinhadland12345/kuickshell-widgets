@@ -79,6 +79,13 @@ Singleton {
         return installed[id] ?? catalog[id] ?? null;
     }
 
+    // The widgets bring their own translations (manifest: i18n.<language>);
+    // the shell's are the fallback, then English
+    function tr(id: string, text: string, ...args): string {
+        const own = manifest(id)?.i18n?.[I18n.language]?.[text];
+        return own ? I18n._show(own, args) : I18n.translate(text, ...args);
+    }
+
     // ==================== COMMAND ====================
     property bool busy: false
     property string error: ""

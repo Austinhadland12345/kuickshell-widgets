@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.config
 import qs.services
 import "../../services/widgets.js" as Lib
@@ -30,22 +29,7 @@ Item {
     }
 
     function tr(text: string, ...args): string {
-        const own = strings[text];
-        return own ? I18n._show(own, args) : I18n.translate(text, ...args);
-    }
-
-    property var strings: ({})
-    FileView {
-        path: I18n.language === "en" ? "" : DesktopWidgetsService.widgetsDir + "/" + root.widgetId + "/i18n/" + I18n.language + ".json"
-        printErrors: false
-        onPathChanged: root.strings = {}
-        onLoaded: {
-            try {
-                root.strings = JSON.parse(text());
-            } catch (e) {
-                console.warn("[Widgets] " + path + ": " + e);
-            }
-        }
+        return DesktopWidgetsService.tr(widgetId, text, ...args);
     }
 
     width: Math.ceil((loader.item?.implicitWidth ?? 240) * zoom)
@@ -100,7 +84,7 @@ Item {
             wrapMode: Text.WordWrap
             size: Config.fontSizeSmall
             color: Config.textColor
-            text: I18n.tr("%1 couldn't be loaded. Try updating the widgets in Settings", I18n.translate(root.manifest.name ?? root.widgetId))
+            text: I18n.tr("%1 couldn't be loaded. Try updating the widgets in Settings", root.tr(root.manifest.name ?? root.widgetId))
         }
     }
 

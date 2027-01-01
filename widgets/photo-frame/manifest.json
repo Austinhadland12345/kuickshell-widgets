@@ -45,5 +45,20 @@
         }
       ]
     }
-  ]
+  ],
+  "i18n": {
+    "pt_BR": {
+      "Photo frame": "Porta-retrato",
+      "A picture of yours, or a slideshow": "Uma imagem sua ou uma apresentação",
+      "Picture": "Imagem",
+      "Or a folder, as a slideshow": "Ou uma pasta, como apresentação",
+      "Change every": "Trocar a cada",
+      "1 min": "1 min",
+      "10 min": "10 min",
+      "1 hour": "1 hora",
+      "Choose": "Escolher",
+      "Choose a picture or a folder in Settings, Widgets": "Escolha uma imagem ou uma pasta em Configurações, Widgets",
+      "This picture can't be opened": "Não foi possível abrir esta imagem"
+    }
+  }
 }

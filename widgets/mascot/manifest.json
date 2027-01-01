@@ -18,5 +18,12 @@
       "label": "Use this picture instead",
       "default": ""
     }
-  ]
+  ],
+  "i18n": {
+    "pt_BR": {
+      "Mascot": "Mascote",
+      "A small cat that blinks, naps and hops": "Um gatinho que pisca, cochila e pula",
+      "Use this picture instead": "Usar esta imagem no lugar"
+    }
+  }
 }

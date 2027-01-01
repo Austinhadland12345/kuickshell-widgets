@@ -98,6 +98,10 @@ Scope {
             });
     }
 
+    function tr(text: string): string {
+        return DesktopWidgetsService.tr("timers", text);
+    }
+
     function _notify(title: string, body: string): void {
         Quickshell.execDetached(["notify-send", "-a", "Kuickshell", "-i", "alarm-symbolic", "--", title, body]);
     }
@@ -140,9 +144,9 @@ Scope {
                     };
             });
             if (timer)
-                root._notify(I18n.tr("Time's up"), I18n.tr("The countdown has ended"));
+                root._notify(root.tr("Time's up"), root.tr("The countdown has ended"));
             if (focus)
-                root._notify(rested ? I18n.tr("Break over") : I18n.tr("Time for a break"), rested ? I18n.tr("Start the next focus round when you're ready") : I18n.tr("Well done. Take five minutes"));
+                root._notify(rested ? root.tr("Break over") : root.tr("Time for a break"), rested ? root.tr("Start the next focus round when you're ready") : root.tr("Well done. Take five minutes"));
         }
     }
 

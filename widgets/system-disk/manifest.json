@@ -10,5 +10,19 @@
   "privacy": "",
   "needs": [],
   "source": "dots by almenscorner (https://github.com/almenscorner/dots)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "System and disks": "Sistema e discos",
+      "What is in use, and what fills the disk": "O que está em uso e o que ocupa o disco",
+      "Processor": "Processador",
+      "Memory": "Memória",
+      "Swap": "Swap",
+      "Disk": "Disco",
+      "%1 free": "%1 livres",
+      "Measuring…": "Medindo…",
+      "Measure again": "Medir de novo",
+      "What fills my home folder?": "O que ocupa minha pasta pessoal?"
+    }
+  }
 }

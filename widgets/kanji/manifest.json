@@ -20,5 +20,12 @@
       "label": "Text",
       "default": "静かな夜"
     }
-  ]
+  ],
+  "i18n": {
+    "pt_BR": {
+      "Kanji poster": "Pôster kanji",
+      "Large Japanese lettering on the wallpaper": "Letras japonesas grandes sobre o papel de parede",
+      "Text": "Texto"
+    }
+  }
 }

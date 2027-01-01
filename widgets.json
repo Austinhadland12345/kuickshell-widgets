@@ -37,7 +37,17 @@
           "label": "Second hand",
           "default": false
         }
-      ]
+      ],
+      "i18n": {
+        "pt_BR": {
+          "Clock and date": "Relógio e data",
+          "An analogue clock with today's date": "Um relógio analógico com a data de hoje",
+          "Face": "Mostrador",
+          "Analogue": "Analógico",
+          "Digital": "Digital",
+          "Second hand": "Segundos"
+        }
+      }
     },
     {
       "id": "weather",
@@ -50,7 +60,17 @@
       "privacy": "Sends your city, or a location guessed from your internet address, to the weather service the shell already uses",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "left"
+      "side": "left",
+      "i18n": {
+        "pt_BR": {
+          "Weather forecast": "Previsão do tempo",
+          "The weather now and over the next hours": "O tempo agora e nas próximas horas",
+          "Sends your city, or a location guessed from your internet address, to the weather service the shell already uses": "Envia sua cidade, ou um local estimado pelo seu endereço de internet, ao serviço de clima que o shell já usa",
+          "Looking outside…": "Olhando lá fora…",
+          "No weather yet. Set your city in Settings, Dashboard": "Ainda sem previsão. Defina sua cidade em Configurações, Dashboard",
+          "Now": "Agora"
+        }
+      }
     },
     {
       "id": "month-calendar",
@@ -63,7 +83,13 @@
       "privacy": "",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "left"
+      "side": "left",
+      "i18n": {
+        "pt_BR": {
+          "Month calendar": "Calendário do mês",
+          "The month with today and the holidays marked": "O mês com hoje e os feriados marcados"
+        }
+      }
     },
     {
       "id": "vitals",
@@ -76,7 +102,17 @@
       "privacy": "",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Vitals": "Sinais vitais",
+          "Processor, memory and graphics use": "Uso do processador, da memória e do vídeo",
+          "Processor": "Processador",
+          "Memory": "Memória",
+          "Graphics": "Vídeo",
+          "%1°C processor": "Processador a %1°C"
+        }
+      }
     },
     {
       "id": "now-playing",
@@ -89,7 +125,15 @@
       "privacy": "",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Now playing": "Tocando agora",
+          "Cover, song, progress and play buttons": "Capa, música, progresso e botões",
+          "Nothing playing": "Nada tocando",
+          "Start some music and it shows here": "Coloque uma música e ela aparece aqui"
+        }
+      }
     },
     {
       "id": "visualizer",
@@ -104,7 +148,13 @@
         "cava"
       ],
       "source": "Caelestia by soramane (https://github.com/caelestia-dots/shell)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Audio visualiser": "Visualizador de áudio",
+          "Bars that move with the sound": "Barras que se movem com o som"
+        }
+      }
     },
     {
       "id": "lyrics",
@@ -117,7 +167,19 @@
       "privacy": "Sends the artist and title to the lyrics sites the shell already uses",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Lyrics": "Letra",
+          "The lyrics of the song, line by line": "A letra da música, linha por linha",
+          "Sends the artist and title to the lyrics sites the shell already uses": "Envia o artista e o título aos sites de letras que o shell já usa",
+          "Looking for the lyrics…": "Procurando a letra…",
+          "Instrumental": "Instrumental",
+          "No lyrics for this song": "Sem letra para esta música",
+          "The lyrics couldn't be reached": "Não foi possível buscar a letra",
+          "Play a song to see its lyrics": "Toque uma música para ver a letra"
+        }
+      }
     },
     {
       "id": "uptime",
@@ -130,7 +192,18 @@
       "privacy": "",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Uptime": "Tempo ligado",
+          "How long the computer has been on": "Há quanto tempo o computador está ligado",
+          "On for": "Ligado há",
+          "%1 d %2 h": "%1 d %2 h",
+          "%1 h %2 min": "%1 h %2 min",
+          "%1 min": "%1 min",
+          "Since %1": "Desde %1"
+        }
+      }
     },
     {
       "id": "batteries",
@@ -143,7 +216,17 @@
       "privacy": "",
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Batteries": "Baterias",
+          "The charge of the laptop and its devices": "A carga do notebook e dos dispositivos",
+          "Plugged in, no battery": "Na tomada, sem bateria",
+          "Device": "Dispositivo",
+          "Battery": "Bateria",
+          "Battery %1": "Bateria %1"
+        }
+      }
     },
     {
       "id": "system-disk",
@@ -156,7 +239,21 @@
       "privacy": "",
       "needs": [],
       "source": "dots by almenscorner (https://github.com/almenscorner/dots)",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "System and disks": "Sistema e discos",
+          "What is in use, and what fills the disk": "O que está em uso e o que ocupa o disco",
+          "Processor": "Processador",
+          "Memory": "Memória",
+          "Swap": "Swap",
+          "Disk": "Disco",
+          "%1 free": "%1 livres",
+          "Measuring…": "Medindo…",
+          "Measure again": "Medir de novo",
+          "What fills my home folder?": "O que ocupa minha pasta pessoal?"
+        }
+      }
     },
     {
       "id": "network-speed",
@@ -169,7 +266,15 @@
       "privacy": "",
       "needs": [],
       "source": "original",
-      "side": "right"
+      "side": "right",
+      "i18n": {
+        "pt_BR": {
+          "Network speed": "Velocidade da rede",
+          "Download and upload as a small graph": "Download e upload em um pequeno gráfico",
+          "Download": "Download",
+          "Upload": "Upload"
+        }
+      }
     },
     {
       "id": "notes",
@@ -184,7 +289,18 @@
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
       "side": "left",
       "keyboard": true,
-      "service": true
+      "service": true,
+      "i18n": {
+        "pt_BR": {
+          "Notes": "Notas",
+          "Sticky notes that stay on the desktop": "Notas que ficam na área de trabalho",
+          "Kept in a file on this computer": "Guardado em um arquivo neste computador",
+          "Note": "Nota",
+          "Note %1 of %2": "Nota %1 de %2",
+          "Delete?": "Apagar?",
+          "Write something…": "Escreva algo…"
+        }
+      }
     },
     {
       "id": "tasks",
@@ -199,7 +315,18 @@
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
       "side": "left",
       "keyboard": true,
-      "service": true
+      "service": true,
+      "i18n": {
+        "pt_BR": {
+          "Tasks": "Tarefas",
+          "A to-do list to tick off": "Uma lista de tarefas para marcar",
+          "Kept in a file on this computer": "Guardado em um arquivo neste computador",
+          "All done": "Tudo feito",
+          "%1 to do": "%1 a fazer",
+          "Clear done": "Limpar feitas",
+          "Add a task": "Adicionar tarefa"
+        }
+      }
     },
     {
       "id": "timers",
@@ -213,7 +340,26 @@
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
       "side": "left",
-      "service": true
+      "service": true,
+      "i18n": {
+        "pt_BR": {
+          "Timers": "Temporizadores",
+          "Countdown, stopwatch and focus timer": "Contagem regressiva, cronômetro e foco",
+          "Timer": "Timer",
+          "Watch": "Cronômetro",
+          "Focus": "Foco",
+          "Break": "Pausa",
+          "%1 min": "%1 min",
+          "Pause": "Pausar",
+          "Start": "Iniciar",
+          "Time's up": "Acabou o tempo",
+          "The countdown has ended": "A contagem terminou",
+          "Break over": "Fim da pausa",
+          "Time for a break": "Hora da pausa",
+          "Start the next focus round when you're ready": "Comece a próxima rodada quando quiser",
+          "Well done. Take five minutes": "Muito bem. Descanse cinco minutos"
+        }
+      }
     },
     {
       "id": "screen-time",
@@ -227,7 +373,22 @@
       "needs": [],
       "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
       "side": "right",
-      "service": true
+      "service": true,
+      "i18n": {
+        "pt_BR": {
+          "Screen time": "Tempo de tela",
+          "How long each app was in use today": "Quanto cada app foi usado hoje",
+          "Off until you turn it on. Counts app names only, never window titles, and keeps two days on this computer": "Desligado até você ligar. Conta só os nomes dos apps, nunca os títulos das janelas, e guarda dois dias neste computador",
+          "Screen time today": "Tempo de tela hoje",
+          "%1 h %2 min": "%1 h %2 min",
+          "%1 min": "%1 min",
+          "Counts how long each app is in front. It stays on this computer, keeps two days, and never looks at window titles.": "Conta quanto tempo cada app fica na frente. Fica neste computador, guarda dois dias e nunca olha os títulos das janelas.",
+          "Turn on": "Ligar",
+          "Turn off": "Desligar",
+          "Erase": "Apagar",
+          "Erase it all?": "Apagar tudo?"
+        }
+      }
     },
     {
       "id": "kanji",
@@ -250,7 +411,14 @@
           "label": "Text",
           "default": "静かな夜"
         }
-      ]
+      ],
+      "i18n": {
+        "pt_BR": {
+          "Kanji poster": "Pôster kanji",
+          "Large Japanese lettering on the wallpaper": "Letras japonesas grandes sobre o papel de parede",
+          "Text": "Texto"
+        }
+      }
     },
     {
       "id": "quote",
@@ -277,7 +445,17 @@
           "label": "Phrase",
           "default": "Small steps still get you there."
         }
-      ]
+      ],
+      "i18n": {
+        "pt_BR": {
+          "Quote": "Frase",
+          "A phrase set like a magazine headline": "Uma frase como título de revista",
+          "Small line above": "Linha pequena acima",
+          "Phrase": "Frase",
+          "Today": "Hoje",
+          "Small steps still get you there.": "Passos pequenos também chegam lá."
+        }
+      }
     },
     {
       "id": "photo-frame",
@@ -325,7 +503,22 @@
             }
           ]
         }
-      ]
+      ],
+      "i18n": {
+        "pt_BR": {
+          "Photo frame": "Porta-retrato",
+          "A picture of yours, or a slideshow": "Uma imagem sua ou uma apresentação",
+          "Picture": "Imagem",
+          "Or a folder, as a slideshow": "Ou uma pasta, como apresentação",
+          "Change every": "Trocar a cada",
+          "1 min": "1 min",
+          "10 min": "10 min",
+          "1 hour": "1 hora",
+          "Choose": "Escolher",
+          "Choose a picture or a folder in Settings, Widgets": "Escolha uma imagem ou uma pasta em Configurações, Widgets",
+          "This picture can't be opened": "Não foi possível abrir esta imagem"
+        }
+      }
     },
     {
       "id": "mascot",
@@ -346,7 +539,14 @@
           "label": "Use this picture instead",
           "default": ""
         }
-      ]
+      ],
+      "i18n": {
+        "pt_BR": {
+          "Mascot": "Mascote",
+          "A small cat that blinks, naps and hops": "Um gatinho que pisca, cochila e pula",
+          "Use this picture instead": "Usar esta imagem no lugar"
+        }
+      }
     }
   ]
 }

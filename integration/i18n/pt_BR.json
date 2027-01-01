@@ -1,1 +1,23 @@
-{}
+{
+    "%1 couldn't be loaded. Try updating the widgets in Settings": "Não foi possível carregar %1. Tente atualizar os widgets nas Configurações",
+    "Arrange": "Organizar",
+    "Desktop": "Área de trabalho",
+    "Drag to arrange, or add one:": "Arraste para organizar ou adicione um:",
+    "Drag to arrange. Everything is on the desktop": "Arraste para organizar. Tudo já está na área de trabalho",
+    "Drag, resize, add and take away. Also by right-clicking a widget": "Arraste, redimensione, adicione e retire. Também com o botão direito em um widget",
+    "Each screen has its own widgets": "Cada tela tem seus próprios widgets",
+    "Gets them from the Kuickshell widget repository on GitHub": "Baixa do repositório de widgets do Kuickshell no GitHub",
+    "Install all": "Instalar todos",
+    "Installed": "Instalados",
+    "More widgets": "Mais widgets",
+    "No widgets installed yet": "Nenhum widget instalado ainda",
+    "Remove?": "Remover?",
+    "Show widgets on the desktop": "Mostrar widgets na área de trabalho",
+    "Starter layout": "Layout inicial",
+    "The widget command didn't run": "O comando dos widgets não foi executado",
+    "They sit on the wallpaper, behind the windows": "Ficam sobre o papel de parede, atrás das janelas",
+    "Update widgets": "Atualizar widgets",
+    "Working…": "Trabalhando…",
+    "Widgets": "Widgets",
+    "Clock, weather, music and more on the desktop": "Relógio, clima, música e mais na área de trabalho"
+}

@@ -10,5 +10,15 @@
   "privacy": "",
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
-  "side": "right"
+  "side": "right",
+  "i18n": {
+    "pt_BR": {
+      "Vitals": "Sinais vitais",
+      "Processor, memory and graphics use": "Uso do processador, da memória e do vídeo",
+      "Processor": "Processador",
+      "Memory": "Memória",
+      "Graphics": "Vídeo",
+      "%1°C processor": "Processador a %1°C"
+    }
+  }
 }

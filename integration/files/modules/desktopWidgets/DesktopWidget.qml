@@ -55,8 +55,7 @@ Item {
         DesktopWidgetsService.setOption(widgetId, key, value);
     }
 
-    // The widget's own translations (i18n/<language>.json in its folder),
-    // then the shell's
+    // In the shell's language, from the manifest's translations
     function tr(text: string, ...args): string {
         return host.tr(text, ...args);
     }

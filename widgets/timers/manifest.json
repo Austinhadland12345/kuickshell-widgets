@@ -11,5 +11,24 @@
   "needs": [],
   "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
   "side": "left",
-  "service": true
+  "service": true,
+  "i18n": {
+    "pt_BR": {
+      "Timers": "Temporizadores",
+      "Countdown, stopwatch and focus timer": "Contagem regressiva, cronômetro e foco",
+      "Timer": "Timer",
+      "Watch": "Cronômetro",
+      "Focus": "Foco",
+      "Break": "Pausa",
+      "%1 min": "%1 min",
+      "Pause": "Pausar",
+      "Start": "Iniciar",
+      "Time's up": "Acabou o tempo",
+      "The countdown has ended": "A contagem terminou",
+      "Break over": "Fim da pausa",
+      "Time for a break": "Hora da pausa",
+      "Start the next focus round when you're ready": "Comece a próxima rodada quando quiser",
+      "Well done. Take five minutes": "Muito bem. Descanse cinco minutos"
+    }
+  }
 }

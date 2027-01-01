@@ -85,8 +85,8 @@ ColumnLayout {
                 readonly property var manifest: DesktopWidgetsService.manifest(modelData) ?? {}
                 readonly property bool shown: DesktopWidgetsService.isShown(root.screenName, modelData)
 
-                label: I18n.translate(manifest.name ?? modelData)
-                description: [manifest.description, manifest.privacy].filter(t => t).map(t => I18n.translate(t)).join(". ")
+                label: DesktopWidgetsService.tr(modelData, manifest.name ?? modelData)
+                description: [manifest.description, manifest.privacy].filter(t => t).map(t => DesktopWidgetsService.tr(modelData, t)).join(". ")
                 belowVisible: shown && (manifest.options ?? []).length > 0
 
                 ActionButton {
@@ -167,8 +167,8 @@ ColumnLayout {
                 id: available
                 required property string modelData
                 readonly property var manifest: DesktopWidgetsService.manifest(modelData) ?? {}
-                label: I18n.translate(manifest.name ?? modelData)
-                description: [manifest.description, manifest.privacy].filter(t => t).map(t => I18n.translate(t)).join(". ")
+                label: DesktopWidgetsService.tr(modelData, manifest.name ?? modelData)
+                description: [manifest.description, manifest.privacy].filter(t => t).map(t => DesktopWidgetsService.tr(modelData, t)).join(". ")
 
                 ActionButton {
                     icon: "\u{f01da}"
@@ -198,7 +198,7 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: I18n.translate(optionRow.option.label)
+            text: DesktopWidgetsService.tr(optionRow.widgetId, optionRow.option.label)
             font.family: Config.font
             font.pixelSize: Config.fontSizeSmall
             color: Config.subtextColor
@@ -219,7 +219,7 @@ ColumnLayout {
             visible: optionRow.option.type === "choice"
             Layout.preferredWidth: Config.fontSizeNormal * 7 * Math.max(1, choices.length)
             options: choices.map(c => ({
-                        label: I18n.translate(c.label)
+                        label: DesktopWidgetsService.tr(optionRow.widgetId, c.label)
                     }))
             currentIndex: Math.max(0, choices.findIndex(c => c.value === optionRow.value))
             onSelected: index => optionRow.save(choices[index].value)
@@ -253,7 +253,7 @@ ColumnLayout {
 
         Process {
             id: pickProc
-            command: ["zenity", "--file-selection", "--title=" + I18n.translate(optionRow.option.label)].concat(optionRow.option.folder ? ["--directory"] : ["--file-filter=Images | *.png *.jpg *.jpeg *.webp *.gif *.PNG *.JPG *.JPEG *.WEBP *.GIF"])
+            command: ["zenity", "--file-selection", "--title=" + DesktopWidgetsService.tr(optionRow.widgetId, optionRow.option.label)].concat(optionRow.option.folder ? ["--directory"] : ["--file-filter=Images | *.png *.jpg *.jpeg *.webp *.gif *.PNG *.JPG *.JPEG *.WEBP *.GIF"])
             stdout: StdioCollector {
                 onStreamFinished: if (text.trim() !== "")
                     optionRow.save(text.trim())

@@ -34,5 +34,15 @@
       "label": "Second hand",
       "default": false
     }
-  ]
+  ],
+  "i18n": {
+    "pt_BR": {
+      "Clock and date": "Relógio e data",
+      "An analogue clock with today's date": "Um relógio analógico com a data de hoje",
+      "Face": "Mostrador",
+      "Analogue": "Analógico",
+      "Digital": "Digital",
+      "Second hand": "Segundos"
+    }
+  }
 }
