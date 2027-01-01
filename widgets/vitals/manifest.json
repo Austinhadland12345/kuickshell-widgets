@@ -1,0 +1,14 @@
+{
+  "id": "vitals",
+  "order": 3,
+  "name": "Vitals",
+  "description": "Processor, memory and graphics use",
+  "category": "system",
+  "default": true,
+  "starter": true,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "right"
+}

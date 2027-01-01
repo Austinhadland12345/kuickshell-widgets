@@ -1,0 +1,14 @@
+{
+  "id": "network-speed",
+  "order": 10,
+  "name": "Network speed",
+  "description": "Download and upload as a small graph",
+  "category": "system",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "original",
+  "side": "right"
+}

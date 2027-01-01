@@ -1,0 +1,24 @@
+{
+  "id": "kanji",
+  "order": 15,
+  "name": "Kanji poster",
+  "description": "Large Japanese lettering on the wallpaper",
+  "category": "decor",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [
+    "noto-fonts-cjk"
+  ],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "right",
+  "options": [
+    {
+      "key": "text",
+      "type": "text",
+      "label": "Text",
+      "default": "静かな夜"
+    }
+  ]
+}

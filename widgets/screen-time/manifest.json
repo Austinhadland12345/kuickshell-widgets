@@ -1,0 +1,15 @@
+{
+  "id": "screen-time",
+  "order": 14,
+  "name": "Screen time",
+  "description": "How long each app was in use today",
+  "category": "productivity",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "Off until you turn it on. Counts app names only, never window titles, and keeps two days on this computer",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "right",
+  "service": true
+}

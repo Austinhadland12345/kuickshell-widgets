@@ -1,0 +1,352 @@
+{
+  "interface": 1,
+  "version": "1.0.0",
+  "widgets": [
+    {
+      "id": "clock",
+      "name": "Clock and date",
+      "description": "An analogue clock with today's date",
+      "category": "time",
+      "default": true,
+      "starter": true,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left",
+      "options": [
+        {
+          "key": "face",
+          "type": "choice",
+          "label": "Face",
+          "default": "analog",
+          "choices": [
+            {
+              "label": "Analogue",
+              "value": "analog"
+            },
+            {
+              "label": "Digital",
+              "value": "digital"
+            }
+          ]
+        },
+        {
+          "key": "seconds",
+          "type": "toggle",
+          "label": "Second hand",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "Weather forecast",
+      "description": "The weather now and over the next hours",
+      "category": "weather",
+      "default": true,
+      "starter": true,
+      "network": true,
+      "privacy": "Sends your city, or a location guessed from your internet address, to the weather service the shell already uses",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left"
+    },
+    {
+      "id": "month-calendar",
+      "name": "Month calendar",
+      "description": "The month with today and the holidays marked",
+      "category": "time",
+      "default": true,
+      "starter": true,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left"
+    },
+    {
+      "id": "vitals",
+      "name": "Vitals",
+      "description": "Processor, memory and graphics use",
+      "category": "system",
+      "default": true,
+      "starter": true,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right"
+    },
+    {
+      "id": "now-playing",
+      "name": "Now playing",
+      "description": "Cover, song, progress and play buttons",
+      "category": "media",
+      "default": true,
+      "starter": true,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right"
+    },
+    {
+      "id": "visualizer",
+      "name": "Audio visualiser",
+      "description": "Bars that move with the sound",
+      "category": "media",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [
+        "cava"
+      ],
+      "source": "Caelestia by soramane (https://github.com/caelestia-dots/shell)",
+      "side": "right"
+    },
+    {
+      "id": "lyrics",
+      "name": "Lyrics",
+      "description": "The lyrics of the song, line by line",
+      "category": "media",
+      "default": true,
+      "starter": false,
+      "network": true,
+      "privacy": "Sends the artist and title to the lyrics sites the shell already uses",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right"
+    },
+    {
+      "id": "uptime",
+      "name": "Uptime",
+      "description": "How long the computer has been on",
+      "category": "system",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right"
+    },
+    {
+      "id": "batteries",
+      "name": "Batteries",
+      "description": "The charge of the laptop and its devices",
+      "category": "system",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right"
+    },
+    {
+      "id": "system-disk",
+      "name": "System and disks",
+      "description": "What is in use, and what fills the disk",
+      "category": "system",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "dots by almenscorner (https://github.com/almenscorner/dots)",
+      "side": "right"
+    },
+    {
+      "id": "network-speed",
+      "name": "Network speed",
+      "description": "Download and upload as a small graph",
+      "category": "system",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "original",
+      "side": "right"
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "description": "Sticky notes that stay on the desktop",
+      "category": "productivity",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "Kept in a file on this computer",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left",
+      "keyboard": true,
+      "service": true
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks",
+      "description": "A to-do list to tick off",
+      "category": "productivity",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "Kept in a file on this computer",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left",
+      "keyboard": true,
+      "service": true
+    },
+    {
+      "id": "timers",
+      "name": "Timers",
+      "description": "Countdown, stopwatch and focus timer",
+      "category": "productivity",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left",
+      "service": true
+    },
+    {
+      "id": "screen-time",
+      "name": "Screen time",
+      "description": "How long each app was in use today",
+      "category": "productivity",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "Off until you turn it on. Counts app names only, never window titles, and keeps two days on this computer",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right",
+      "service": true
+    },
+    {
+      "id": "kanji",
+      "name": "Kanji poster",
+      "description": "Large Japanese lettering on the wallpaper",
+      "category": "decor",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [
+        "noto-fonts-cjk"
+      ],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "right",
+      "options": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "Text",
+          "default": "静かな夜"
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "name": "Quote",
+      "description": "A phrase set like a magazine headline",
+      "category": "decor",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left",
+      "options": [
+        {
+          "key": "caption",
+          "type": "text",
+          "label": "Small line above",
+          "default": "Today"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "Phrase",
+          "default": "Small steps still get you there."
+        }
+      ]
+    },
+    {
+      "id": "photo-frame",
+      "name": "Photo frame",
+      "description": "A picture of yours, or a slideshow",
+      "category": "decor",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+      "side": "left",
+      "options": [
+        {
+          "key": "path",
+          "type": "file",
+          "label": "Picture",
+          "default": ""
+        },
+        {
+          "key": "folder",
+          "type": "file",
+          "label": "Or a folder, as a slideshow",
+          "default": "",
+          "folder": true
+        },
+        {
+          "key": "minutes",
+          "type": "choice",
+          "label": "Change every",
+          "default": 10,
+          "choices": [
+            {
+              "label": "1 min",
+              "value": 1
+            },
+            {
+              "label": "10 min",
+              "value": 10
+            },
+            {
+              "label": "1 hour",
+              "value": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mascot",
+      "name": "Mascot",
+      "description": "A small cat that blinks, naps and hops",
+      "category": "decor",
+      "default": true,
+      "starter": false,
+      "network": false,
+      "privacy": "",
+      "needs": [],
+      "source": "iNiR by snowarch (https://github.com/snowarch/iNiR), new artwork",
+      "side": "right",
+      "options": [
+        {
+          "key": "path",
+          "type": "file",
+          "label": "Use this picture instead",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

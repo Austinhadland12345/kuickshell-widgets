@@ -1,0 +1,38 @@
+{
+  "id": "clock",
+  "order": 0,
+  "name": "Clock and date",
+  "description": "An analogue clock with today's date",
+  "category": "time",
+  "default": true,
+  "starter": true,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "left",
+  "options": [
+    {
+      "key": "face",
+      "type": "choice",
+      "label": "Face",
+      "default": "analog",
+      "choices": [
+        {
+          "label": "Analogue",
+          "value": "analog"
+        },
+        {
+          "label": "Digital",
+          "value": "digital"
+        }
+      ]
+    },
+    {
+      "key": "seconds",
+      "type": "toggle",
+      "label": "Second hand",
+      "default": false
+    }
+  ]
+}

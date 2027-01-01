@@ -1,0 +1,16 @@
+{
+  "id": "visualizer",
+  "order": 5,
+  "name": "Audio visualiser",
+  "description": "Bars that move with the sound",
+  "category": "media",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [
+    "cava"
+  ],
+  "source": "Caelestia by soramane (https://github.com/caelestia-dots/shell)",
+  "side": "right"
+}

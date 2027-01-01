@@ -1,0 +1,14 @@
+{
+  "id": "uptime",
+  "order": 7,
+  "name": "Uptime",
+  "description": "How long the computer has been on",
+  "category": "system",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "right"
+}

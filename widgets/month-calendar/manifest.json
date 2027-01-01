@@ -1,0 +1,14 @@
+{
+  "id": "month-calendar",
+  "order": 2,
+  "name": "Month calendar",
+  "description": "The month with today and the holidays marked",
+  "category": "time",
+  "default": true,
+  "starter": true,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "left"
+}

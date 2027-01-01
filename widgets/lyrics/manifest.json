@@ -1,0 +1,14 @@
+{
+  "id": "lyrics",
+  "order": 6,
+  "name": "Lyrics",
+  "description": "The lyrics of the song, line by line",
+  "category": "media",
+  "default": true,
+  "starter": false,
+  "network": true,
+  "privacy": "Sends the artist and title to the lyrics sites the shell already uses",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "right"
+}

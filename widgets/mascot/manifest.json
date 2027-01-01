@@ -1,0 +1,22 @@
+{
+  "id": "mascot",
+  "order": 18,
+  "name": "Mascot",
+  "description": "A small cat that blinks, naps and hops",
+  "category": "decor",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR), new artwork",
+  "side": "right",
+  "options": [
+    {
+      "key": "path",
+      "type": "file",
+      "label": "Use this picture instead",
+      "default": ""
+    }
+  ]
+}

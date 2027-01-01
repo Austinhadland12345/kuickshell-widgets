@@ -1,0 +1,14 @@
+{
+  "id": "now-playing",
+  "order": 4,
+  "name": "Now playing",
+  "description": "Cover, song, progress and play buttons",
+  "category": "media",
+  "default": true,
+  "starter": true,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "right"
+}

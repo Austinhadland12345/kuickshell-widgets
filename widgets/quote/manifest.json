@@ -1,0 +1,28 @@
+{
+  "id": "quote",
+  "order": 16,
+  "name": "Quote",
+  "description": "A phrase set like a magazine headline",
+  "category": "decor",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "left",
+  "options": [
+    {
+      "key": "caption",
+      "type": "text",
+      "label": "Small line above",
+      "default": "Today"
+    },
+    {
+      "key": "text",
+      "type": "text",
+      "label": "Phrase",
+      "default": "Small steps still get you there."
+    }
+  ]
+}

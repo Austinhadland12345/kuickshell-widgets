@@ -1,0 +1,15 @@
+{
+  "id": "timers",
+  "order": 13,
+  "name": "Timers",
+  "description": "Countdown, stopwatch and focus timer",
+  "category": "productivity",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "left",
+  "service": true
+}

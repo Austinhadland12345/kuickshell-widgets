@@ -1,0 +1,49 @@
+{
+  "id": "photo-frame",
+  "order": 17,
+  "name": "Photo frame",
+  "description": "A picture of yours, or a slideshow",
+  "category": "decor",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "left",
+  "options": [
+    {
+      "key": "path",
+      "type": "file",
+      "label": "Picture",
+      "default": ""
+    },
+    {
+      "key": "folder",
+      "type": "file",
+      "label": "Or a folder, as a slideshow",
+      "default": "",
+      "folder": true
+    },
+    {
+      "key": "minutes",
+      "type": "choice",
+      "label": "Change every",
+      "default": 10,
+      "choices": [
+        {
+          "label": "1 min",
+          "value": 1
+        },
+        {
+          "label": "10 min",
+          "value": 10
+        },
+        {
+          "label": "1 hour",
+          "value": 60
+        }
+      ]
+    }
+  ]
+}

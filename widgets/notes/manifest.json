@@ -1,0 +1,16 @@
+{
+  "id": "notes",
+  "order": 11,
+  "name": "Notes",
+  "description": "Sticky notes that stay on the desktop",
+  "category": "productivity",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "Kept in a file on this computer",
+  "needs": [],
+  "source": "iNiR by snowarch (https://github.com/snowarch/iNiR)",
+  "side": "left",
+  "keyboard": true,
+  "service": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "system-disk",
+  "order": 9,
+  "name": "System and disks",
+  "description": "What is in use, and what fills the disk",
+  "category": "system",
+  "default": true,
+  "starter": false,
+  "network": false,
+  "privacy": "",
+  "needs": [],
+  "source": "dots by almenscorner (https://github.com/almenscorner/dots)",
+  "side": "right"
+}
