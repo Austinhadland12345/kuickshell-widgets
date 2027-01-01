@@ -69,6 +69,8 @@ DesktopWidget {
             locale: I18n.locale
             delegate: WidgetText {
                 required property var model
+                width: root.cell
+                height: root.row
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: model.narrowName
@@ -89,6 +91,10 @@ DesktopWidget {
             delegate: Item {
                 id: day
                 required property var model
+                // The grid only sizes the days that exist when it is made, and a
+                // widget loads piece by piece
+                width: root.cell
+                height: root.row
                 readonly property bool inMonth: model.month === root.month.getMonth()
                 readonly property bool isToday: model.day === root.today.getDate() && model.month === root.today.getMonth() && model.year === root.today.getFullYear()
                 readonly property var holiday: HolidayService.holiday(model.year, model.month + 1, model.day)

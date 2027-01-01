@@ -18,15 +18,21 @@ source "$harness"
 rm -f "$harness"
 
 nested_env() { env -i PATH=/usr/bin HOME="$SB/home" XDG_RUNTIME_DIR="$SB/run" WAYLAND_DISPLAY="$NEST_WL" "$@"; }
-# The nested session is hidden, so no screencopy reaches it: the widgets'
-# stage draws itself to a file instead (no wallpaper behind it)
+# The nested window is hidden and so never drawn. A headless output is: the
+# shell runs on that one, at the size of a small laptop, and grim can read it
+headless() {
+    nested output create headless TEST >/dev/null
+    nested eval 'hl.monitor({ output = "TEST", mode = "1366x768", position = "0x0", scale = 1 })'
+    nested eval 'hl.monitor({ output = "WAYLAND-1", disabled = true })'
+    sleep 1
+    nested monitors -j | jq -r '.[] | "screen \(.name) \(.width)x\(.height)"'
+}
 shot() {
     rm -f "$OUT/$1.png"
-    ev "DesktopWidgetsService.testStage.frames[0].parent.parent.grabToImage(r => r.saveToFile('$OUT/$1.png')); 'ok'" >/dev/null
-    for _ in {1..30}; do [[ -s "$OUT/$1.png" ]] && return 0; sleep 0.1; done
-    echo "no shot: $1" >&2
+    nested_env timeout 8 grim -o TEST "$OUT/$1.png" || echo "no shot: $1" >&2
 }
-pointer() { nested_env python3 -I "$repo/tests/input.py" "$@"; }
+ev() { XDG_RUNTIME_DIR="$SB/run" timeout 6 qs ipc -p "$SB/cfg/shell.qml" call smoke ev "$1" 2>&1 || echo "ERROR no answer"; }
+pointer() { nested_env timeout 10 python3 -I "$repo/tests/input.py" "$@" || echo "pointer $*: failed" >&2; }
 
 # The sandbox has no Bluetooth service to answer
 ALLOWED="$OUT/allowed.txt"
@@ -42,6 +48,7 @@ sed -i '0,/^    id: root$/s//    id: root\n    property var testStage/' "$SB/cfg
 declare -F prepare >/dev/null && prepare
 for s in "$@"; do grep -q '^prepare()' "$s" && { source <(sed -n '/^prepare()/,/^}/p' "$s"); prepare; }; done
 start_nested
+headless
 start_shell
 sleep 2
 for s in "$@"; do source "$s"; done

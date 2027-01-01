@@ -113,6 +113,7 @@ Item {
         cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
         drag.target: root
         drag.threshold: 2
+        drag.smoothed: false
         drag.minimumX: 0
         drag.minimumY: 0
         drag.maximumX: root.stage.width - root.width
